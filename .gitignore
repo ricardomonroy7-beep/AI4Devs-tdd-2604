@@ -1,7 +1,11 @@
 # Ignore in all directories
 **/.DS_Store
-#**/.env
-**/.env.example
+# The course template intentionally tracks a throwaway local .env (disposable Postgres
+# creds) so `docker-compose up` works right after clone — we keep that for parity.
+# This rule still guards against committing any *new* .env (e.g. one pointing at a real
+# DB); .env.example is the placeholder template and stays tracked.
+**/.env
+!**/.env.example
 **/node_modules
 **/prompts_master.md
 
@@ -26,3 +30,37 @@ yarn-error.log*
 .vscode
 
 # .env
+
+# ============================================================================
+# Module 7 TDD activity — deliverables that MUST stay visible in `git status`:
+#   backend/src/tests/   ·   PROMPTS_RMA.md   ·   README_TEST.md
+#   WORK/CHECKLIST.md    ·   WORK/agents-log.md   (orchestration audit trail)
+# (Everything else untracked below is ignored. Already-tracked files such as
+#  backend/package.json and backend/tsconfig.json are NOT affected by .gitignore
+#  and will still appear as modified — that is expected.)
+# ============================================================================
+
+# Orchestration sandbox: keep the checklist and agent log as deliverables, but
+# ignore the mutation harness (it embeds absolute machine paths) and anything else.
+/WORK/*
+!/WORK/CHECKLIST.md
+!/WORK/agents-log.md
+
+# Planning / base-prompt docs (not deliverables of this activity)
+/PLAN BASE.md
+/PROMPTS BASE.txt
+
+# Test tooling and smoke test from the earlier setup phase (not this deliverable)
+/backend/jest.config.js
+/backend/src/__tests__/
+
+# Lockfiles
+/backend/package-lock.json
+/frontend/package-lock.json
+
+# Local Python helper scripts and their artifacts
+/__pycache__/
+/logs/
+/nul
+/start app.py
+/stop app.py
